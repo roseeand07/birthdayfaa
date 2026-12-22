@@ -236,6 +236,59 @@
             animation: floatUp linear infinite;
         }
 
+        /* Hujan Teks Happy Birthday Faa (Halaman 4) */
+        @keyframes rainFall {
+            0% {
+                transform: translateY(-60px) rotate(var(--rot, 0deg));
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(var(--rot, 0deg));
+                opacity: 0;
+            }
+        }
+        .rain-text {
+            position: fixed;
+            top: -50px;
+            pointer-events: none;
+            z-index: 60;
+            white-space: nowrap;
+            animation: rainFall linear forwards;
+            text-shadow: 0 2px 6px rgba(236, 72, 153, 0.25);
+        }
+
+        /* Animasi Balon Interaktif (Halaman 4) */
+        @keyframes balloonBob {
+            0%, 100% { transform: translateY(0) scale(var(--b-scale, 1)); }
+            50% { transform: translateY(-14px) scale(var(--b-scale, 1)); }
+        }
+        .balloon-bob {
+            animation: balloonBob 2.6s ease-in-out infinite;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        @keyframes popOut {
+            0% { transform: scale(1.4); opacity: 1; }
+            100% { transform: scale(2.4); opacity: 0; }
+        }
+        .balloon-pop {
+            animation: popOut 0.35s ease-out forwards !important;
+        }
+        @keyframes fadeInScale {
+            0% { transform: scale(0.4); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pop-message {
+            animation: fadeInScale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
         /* Scratch/Reveal Card */
         .reveal-card {
             background: linear-gradient(135deg, #fbcfe8, #f472b6);
@@ -282,8 +335,22 @@
         Browser kamu tidak mendukung pemutar audio.
     </audio>
 
+    <!-- 3. SOUND EFFECTS ONLINE (Tombol Klik & Balon) -->
+    <audio id="btn-click-sfx" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="balloon-tap-sfx" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="balloon-pop-sfx" preload="auto">
+        <source src="https://assets.mixkit.co/active_storage/sfx/2019/2019-preview.mp3" type="audio/mpeg">
+    </audio>
+
     <!-- Floating Particles Canvas Container -->
     <div id="heart-container" class="fixed inset-0 pointer-events-none z-50"></div>
+
+    <!-- Container Hujan Teks Happy Birthday Faa (Khusus Halaman 4) -->
+    <div id="rain-container" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
 
     <!-- SYNCHRONIZED LYRICS POPUP (Hanya muncul saat kaset Bruno_Mars.mp3 diputar di halaman 3) -->
     <div id="lyrics-overlay" class="fixed bottom-6 right-6 z-40 bg-white/90 backdrop-blur-md border-2 border-pink-300 p-4 rounded-2xl shadow-xl w-80 sm:w-96 hidden opacity-0 transform translate-y-4">
@@ -307,8 +374,8 @@
     <!-- Header Controls -->
     <header class="w-full max-w-5xl flex justify-between items-center z-30 mb-2 sm:mb-4">
         <div class="flex items-center space-x-2">
-            <span class="text-2xl sm:text-3xl">🌸</span>
-            <h1 class="font-title text-2xl sm:text-3xl text-pink-700 font-bold tracking-wide">Our Story Scrapbook</h1>
+            <span class="text-2xl sm:text-3xl">🍰</span>
+            <h1 class="font-title text-2xl sm:text-3xl text-pink-700 font-bold tracking-wide">Birthday Scrapbook</h1>
         </div>
         <div class="flex items-center space-x-2 sm:space-x-3">
             <!-- Music Player Toggle Button (Header Atas - Lo-Fi Instrumental) -->
@@ -387,7 +454,7 @@
             </button>
             
             <span id="page-indicator" class="font-handwriting text-2xl text-pink-800 font-bold bg-white/70 px-4 py-1 rounded-full shadow-sm">
-                Page 1 / 3
+                Page 1 / 4
             </span>
 
             <button onclick="changePage(1)" id="next-btn" class="washi-tape px-5 py-2.5 rounded-lg text-pink-800 font-bold font-handwriting text-xl shadow-md hover:bg-pink-100 transition flex items-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed">
@@ -408,6 +475,24 @@
     <!-- JAVASCRIPT LOGIC -->
     <script>
         /* ===================================================
+           0. SOUND EFFECTS HELPER (Online SFX)
+           =================================================== */
+        function playSfx(id) {
+            const sound = document.getElementById(id);
+            if (sound) {
+                sound.currentTime = 0;
+                sound.play().catch(() => {});
+            }
+        }
+
+        // Bunyi klik untuk setiap elemen <button>
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button')) {
+                playSfx('btn-click-sfx');
+            }
+        });
+
+        /* ===================================================
            1. SCRAPBOOK DATA & CONTENT PAGES
            =================================================== */
         const pagesData = [
@@ -424,7 +509,7 @@
                             <p class="font-handwriting text-xl text-gray-600 mt-1">A little collection of our sweet moments</p>
                         </div>
 
-                        <!-- Main Decorative Illustration / Photo using faa.jpeg -->
+                        <!-- Main Decorative Illustration / Photo using f.jpeg -->
                         <div class="polaroid transform -rotate-2 my-4 max-w-[200px] sm:max-w-[230px]">
                             <img src="f.jpeg" 
                                  alt="Foto Faa" class="w-full h-36 sm:h-44 object-cover rounded shadow-inner"
@@ -468,7 +553,7 @@
                     </div>
                 `
             },
-            // SPREAD 2: Photo Memories Gallery (Using faa.jpeg)
+            // SPREAD 2: Photo Memories Gallery
             {
                 left: `
                     <div class="h-full flex flex-col justify-between grid-paper p-3 rounded-l-xl relative">
@@ -505,7 +590,7 @@
                             <p class="font-sans-custom text-xs text-gray-500">Ulang lagi yuk memorinya</p>
                         </div>
 
-                        <!-- Single Featured Polaroid with faa.jpeg -->
+                        <!-- Single Featured Polaroid with bff.jpeg -->
                         <div class="flex flex-col items-center justify-center my-auto">
                             <div class="polaroid transform rotate-2 w-56 sm:w-64 text-center">
                                 <div class="relative group">
@@ -596,12 +681,61 @@
                         </div>
                     </div>
                 `
+            },
+            // SPREAD 4: EXIT PAGE (Hujan happy birthday faa 🎈 + Balon Tap 3x Meletus)
+            {
+                left: `
+                    <div class="h-full flex flex-col justify-center items-center text-center paper-texture p-6 rounded-l-xl relative overflow-hidden">
+                        <div class="washi-tape w-32 h-7 absolute -top-2 left-1/2 -translate-x-1/2 transform rotate-2 z-10"></div>
+                        <span class="text-6xl mb-4 animate-bounce">🎉</span>
+                        <h3 class="font-title text-4xl sm:text-5xl text-pink-600 font-bold mb-3">Happy Birthday Faa!</h3>
+                        <p class="font-handwriting text-2xl text-gray-700 leading-relaxed max-w-xs">
+                            Semoga hari-harimu selalu dipenuhi tawa, kebahagiaan, dan segala hal baik yang kamu impikan.
+                        </p>
+                        <div class="mt-6 bg-pink-100/80 border border-pink-300 px-5 py-2 rounded-full">
+                            <span class="font-handwriting text-xl text-pink-700 font-bold">Lihat halaman sebelah →</span>
+                        </div>
+                    </div>
+                `,
+                right: `
+                    <div class="h-full flex flex-col justify-between items-center text-center grid-paper p-6 rounded-r-xl relative overflow-hidden">
+                        <div class="washi-tape-yellow w-28 h-6 absolute -top-1 right-6 transform -rotate-3 z-10"></div>
+                        
+                        <div class="mt-2">
+                            <h3 class="font-handwriting text-3xl text-pink-700 font-bold">The End & Surprise! ✨</h3>
+                            <p id="balloon-hint" class="font-sans-custom text-xs text-gray-500 mt-1">Tap balonnya 3 kali untuk kejutan! (0/3)</p>
+                        </div>
+
+                        <!-- Interactive Balloon -->
+                        <div class="my-auto flex flex-col items-center justify-center relative min-h-[200px]">
+                            <div id="balloon-btn" onclick="tapBalloon()" class="balloon-bob cursor-pointer text-[110px] sm:text-[130px] leading-none drop-shadow-lg" style="--b-scale: 1;">
+                                🎈
+                            </div>
+
+                            <div id="pop-message" class="hidden text-center pop-message">
+                                <div class="text-5xl mb-2">💥💖</div>
+                                <h4 class="font-title text-4xl sm:text-5xl text-pink-600 font-bold drop-shadow-sm">
+                                    terimakasih luplop
+                                </h4>
+                                <p class="font-handwriting text-xl text-gray-600 mt-2">Semoga panjang umur & sehat selalu yaa! 🥰✨</p>
+                            </div>
+                        </div>
+
+                        <div class="w-full">
+                            <p class="font-handwriting text-lg text-pink-500">
+                                Sampai jumpa di momen indah berikutnya 🌸
+                            </p>
+                        </div>
+                    </div>
+                `
             }
         ];
 
         let currentPageIndex = 0;
         let isLofiPlaying = false;
         let isCassettePlaying = false;
+        let balloonTaps = 0;
+        let rainInterval = null;
 
         // Ambil data lirik dari window.LYRICS_DATA (yang dimuat dari file lyrics.js)
         const lyricsData = window.LYRICS_DATA || [
@@ -645,6 +779,7 @@
            3. ENVELOPE OPENING STAGE LOGIC
            =================================================== */
         function openEnvelope() {
+            playSfx('btn-click-sfx');
             const envelope = document.getElementById('envelope');
             const lid = document.getElementById('envelope-lid');
             const envelopeStage = document.getElementById('envelope-stage');
@@ -685,6 +820,14 @@
 
             prevBtn.disabled = currentPageIndex === 0;
             nextBtn.disabled = currentPageIndex === pagesData.length - 1;
+
+            // Cek apakah sedang berada di Halaman 4 (Exit)
+            if (currentPageIndex === 3) {
+                balloonTaps = 0;
+                startBirthdayRain();
+            } else {
+                stopBirthdayRain();
+            }
         }
 
         function changePage(direction) {
@@ -702,9 +845,74 @@
         }
 
         /* ===================================================
+           4B. HALAMAN 4: HUJAN TEKS & BALON TAP 3x
+           =================================================== */
+        function startBirthdayRain() {
+            if (rainInterval) return;
+            const container = document.getElementById('rain-container');
+            const colors = ['text-pink-500', 'text-rose-500', 'text-pink-600', 'text-fuchsia-500', 'text-red-400'];
+
+            const spawnDrop = () => {
+                const drop = document.createElement('div');
+                drop.className = `rain-text font-handwriting font-bold ${colors[Math.floor(Math.random() * colors.length)]}`;
+                drop.innerText = 'happy birthday faa 🎈';
+                drop.style.left = Math.random() * 92 + 'vw';
+                drop.style.fontSize = (Math.random() * 14 + 16) + 'px';
+                const rot = (Math.random() * 24 - 12) + 'deg';
+                drop.style.setProperty('--rot', rot);
+                const duration = Math.random() * 3 + 2.8;
+                drop.style.animationDuration = duration + 's';
+
+                container.appendChild(drop);
+                setTimeout(() => drop.remove(), duration * 1000);
+            };
+
+            // Langsung jatuhkan banyak sekaligus di awal
+            for (let i = 0; i < 18; i++) {
+                setTimeout(spawnDrop, i * 90);
+            }
+            // Terus lanjutkan hujan teks selama di halaman 4
+            rainInterval = setInterval(spawnDrop, 180);
+        }
+
+        function stopBirthdayRain() {
+            if (rainInterval) {
+                clearInterval(rainInterval);
+                rainInterval = null;
+            }
+            const container = document.getElementById('rain-container');
+            if (container) container.innerHTML = '';
+        }
+
+        function tapBalloon() {
+            const balloon = document.getElementById('balloon-btn');
+            const hint = document.getElementById('balloon-hint');
+            const msg = document.getElementById('pop-message');
+            if (!balloon || balloonTaps >= 3) return;
+
+            balloonTaps++;
+
+            if (balloonTaps < 3) {
+                playSfx('balloon-tap-sfx');
+                const scale = balloonTaps === 1 ? 1.18 : 1.38;
+                balloon.style.setProperty('--b-scale', scale);
+                hint.innerText = `Tap balonnya 3 kali untuk kejutan! (${balloonTaps}/3)`;
+            } else {
+                playSfx('balloon-pop-sfx');
+                balloon.classList.add('balloon-pop');
+                hint.innerText = 'Yey! Balonnya meletus! 🎉';
+                setTimeout(() => {
+                    balloon.classList.add('hidden');
+                    msg.classList.remove('hidden');
+                }, 320);
+            }
+        }
+
+        /* ===================================================
            5. REVEAL CARD TOGGLE
            =================================================== */
         function toggleReveal(cardElement) {
+            playSfx('btn-click-sfx');
             const hideSpan = cardElement.querySelector('.card-hide');
             const showP = cardElement.querySelector('.card-show');
 
