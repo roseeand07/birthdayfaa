@@ -270,9 +270,9 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between items-center p-3 sm:p-6 relative">
 
-    <!-- 1. AUDIO BACKSOUND LO-FI (Di Header Atas) -->
+    <!-- 1. AUDIO BACKSOUND LO-FI (Di Header Atas - Happy Birthday (lofi).mp3) -->
     <audio id="lofi-audio" loop>
-        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf756.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+        <source src="Happy Birthday (lofi).mp3" type="audio/mpeg">
         Browser kamu tidak mendukung pemutar audio.
     </audio>
 
@@ -723,7 +723,7 @@
            6. AUDIO CONTROLS & LYRICS POPUP LOGIC
            =================================================== */
         
-        // Tombol Lo-Fi di Header Atas (Musik Backsound Instrumental)
+        // Tombol Lo-Fi di Header Atas (Memutar Happy Birthday (lofi).mp3)
         function toggleLofiAudio() {
             const musicIcon = document.getElementById('music-icon');
             const musicText = document.getElementById('music-text');
@@ -742,7 +742,7 @@
                     musicIcon.className = "fa-solid fa-pause mr-1.5 text-pink-500";
                     musicText.innerText = "Pause Lo-Fi";
                 }).catch(e => {
-                    alert("Gagal memutar musik Lo-Fi.");
+                    alert("Gagal memutar musik Lo-Fi. Pastikan file 'Happy Birthday (lofi).mp3' ada di folder yang sama!");
                 });
             }
         }
