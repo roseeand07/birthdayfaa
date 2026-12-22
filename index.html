@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>HAPPY BIRTHDAY FAAA FAAAAAA</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -30,6 +30,7 @@
             background-position: 0 0, 15px 15px;
             font-family: 'Nunito', sans-serif;
             overflow-x: hidden;
+            min-height: 100dvh;
         }
 
         /* Washi Tape Effect */
@@ -164,7 +165,8 @@
             top: 0;
             background: #fffdf9;
             box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
-            overflow: hidden;
+            overflow-y: auto;
+            overflow-x: hidden;
             border-radius: 12px;
         }
 
@@ -303,25 +305,35 @@
             transition: opacity 0.4s ease, transform 0.4s ease;
         }
 
-        /* Mobile Adjustments */
+        /* Mobile Adjustments: Full 1 halaman per slide agar semua isi terbaca di HP */
         @media (max-width: 768px) {
             .book-container {
-                height: 520px;
+                height: calc(100dvh - 180px);
+                min-height: 460px;
+                max-height: 600px;
             }
             .page-left {
                 display: none;
             }
             .page-right {
                 width: 100%;
-                border-radius: 12px;
+                border-radius: 14px;
+                border-left: none;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.1);
             }
             .binder-spine {
                 display: none;
             }
+            .envelope {
+                transform: scale(0.92);
+            }
+            .envelope:hover {
+                transform: scale(0.92) translateY(-5px);
+            }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between items-center p-3 sm:p-6 relative">
+<body class="flex flex-col justify-between items-center p-3 sm:p-6 relative">
 
     <!-- 1. AUDIO BACKSOUND LO-FI (Di Header Atas - Happy Birthday (lofi).mp3) -->
     <audio id="lofi-audio" loop>
@@ -353,7 +365,7 @@
     <div id="rain-container" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
 
     <!-- SYNCHRONIZED LYRICS POPUP (Hanya muncul saat kaset Bruno_Mars.mp3 diputar di halaman 3) -->
-    <div id="lyrics-overlay" class="fixed bottom-6 right-6 z-40 bg-white/90 backdrop-blur-md border-2 border-pink-300 p-4 rounded-2xl shadow-xl w-80 sm:w-96 hidden opacity-0 transform translate-y-4">
+    <div id="lyrics-overlay" class="fixed bottom-4 left-3 right-3 sm:left-auto sm:bottom-6 sm:right-6 z-40 bg-white/95 backdrop-blur-md border-2 border-pink-300 p-3 sm:p-4 rounded-2xl shadow-xl sm:w-96 hidden opacity-0 transform translate-y-4">
         <div class="flex justify-between items-center mb-2 border-b border-pink-100 pb-1">
             <div class="flex items-center space-x-2">
                 <span class="animate-pulse">🎶</span>
@@ -361,9 +373,9 @@
             </div>
             <button onclick="closeLyricsOverlay()" class="text-gray-400 hover:text-gray-600 text-xs font-bold px-1.5 py-0.5 rounded bg-pink-50">✕</button>
         </div>
-        <div id="lyrics-container" class="text-center py-4 min-h-[80px] flex items-center justify-center">
-            <p id="lyrics-text" class="font-handwriting text-2xl text-pink-600 font-bold transition-all duration-300">
-                Putar kaset musik di halaman 3 untuk lirik berjalan... ✨
+        <div id="lyrics-container" class="text-center py-2 sm:py-4 min-h-[60px] sm:min-h-[80px] flex items-center justify-center">
+            <p id="lyrics-text" class="font-handwriting text-xl sm:text-2xl text-pink-600 font-bold transition-all duration-300">
+                Putar kaset musik untuk lirik berjalan... ✨
             </p>
         </div>
         <div class="w-full bg-pink-100 h-1.5 rounded-full overflow-hidden mt-1">
@@ -373,14 +385,14 @@
 
     <!-- Header Controls -->
     <header class="w-full max-w-5xl flex justify-between items-center z-30 mb-2 sm:mb-4">
-        <div class="flex items-center space-x-2">
-            <span class="text-2xl sm:text-3xl">🍰</span>
-            <h1 class="font-title text-2xl sm:text-3xl text-pink-700 font-bold tracking-wide">Birthday Scrapbook</h1>
+        <div class="flex items-center space-x-1.5 sm:space-x-2">
+            <span class="text-xl sm:text-3xl">🍰</span>
+            <h1 class="font-title text-xl sm:text-3xl text-pink-700 font-bold tracking-wide">Birthday Scrapbook</h1>
         </div>
-        <div class="flex items-center space-x-2 sm:space-x-3">
+        <div class="flex items-center space-x-1.5 sm:space-x-3">
             <!-- Music Player Toggle Button (Header Atas - Lo-Fi Instrumental) -->
-            <button id="music-btn" onclick="toggleLofiAudio()" class="bg-white/80 backdrop-blur hover:bg-white text-pink-600 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-md text-xs sm:text-sm font-semibold flex items-center transition border border-pink-200">
-                <i class="fa-solid fa-music mr-1.5 text-pink-500" id="music-icon"></i>
+            <button id="music-btn" onclick="toggleLofiAudio()" class="bg-white/80 backdrop-blur hover:bg-white text-pink-600 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-md text-xs sm:text-sm font-semibold flex items-center transition border border-pink-200">
+                <i class="fa-solid fa-music mr-1 sm:mr-1.5 text-pink-500" id="music-icon"></i>
                 <span id="music-text">Play Lo-Fi</span>
             </button>
             <!-- Particles Toggle Button -->
@@ -433,13 +445,13 @@
             <!-- SCRAPBOOK PAGES -->
             <div class="book">
 
-                <!-- LEFT PAGE (Content Dynamic) -->
+                <!-- LEFT PAGE (Content Dynamic - Desktop Only) -->
                 <div id="left-page" class="page page-left p-4 sm:p-8 flex flex-col justify-between select-none">
                     <!-- Dynamic Left Content Injected by JS -->
                 </div>
 
-                <!-- RIGHT PAGE (Content Dynamic) -->
-                <div id="right-page" class="page page-right p-4 sm:p-8 flex flex-col justify-between select-none">
+                <!-- RIGHT PAGE (Content Dynamic - Desktop & Mobile) -->
+                <div id="right-page" class="page page-right p-3 sm:p-8 flex flex-col justify-between select-none">
                     <!-- Dynamic Right Content Injected by JS -->
                 </div>
 
@@ -447,25 +459,25 @@
         </div>
 
         <!-- Scrapbook Navigation & Footer Controls -->
-        <div class="flex items-center justify-between w-full max-w-md mt-4 sm:mt-6 px-4">
-            <button onclick="changePage(-1)" id="prev-btn" class="washi-tape px-5 py-2.5 rounded-lg text-pink-800 font-bold font-handwriting text-xl shadow-md hover:bg-pink-100 transition flex items-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed">
-                <i class="fa-solid fa-chevron-left text-sm"></i>
-                <span>Prev Page</span>
+        <div class="flex items-center justify-between w-full max-w-md mt-3 sm:mt-6 px-2 sm:px-4">
+            <button onclick="changePage(-1)" id="prev-btn" class="washi-tape px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg text-pink-800 font-bold font-handwriting text-lg sm:text-xl shadow-md hover:bg-pink-100 transition flex items-center space-x-1.5 sm:space-x-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                <i class="fa-solid fa-chevron-left text-xs sm:text-sm"></i>
+                <span>Prev</span>
             </button>
             
-            <span id="page-indicator" class="font-handwriting text-2xl text-pink-800 font-bold bg-white/70 px-4 py-1 rounded-full shadow-sm">
+            <span id="page-indicator" class="font-handwriting text-xl sm:text-2xl text-pink-800 font-bold bg-white/70 px-3 sm:px-4 py-1 rounded-full shadow-sm whitespace-nowrap">
                 Page 1 / 4
             </span>
 
-            <button onclick="changePage(1)" id="next-btn" class="washi-tape px-5 py-2.5 rounded-lg text-pink-800 font-bold font-handwriting text-xl shadow-md hover:bg-pink-100 transition flex items-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed">
-                <span>Next Page</span>
-                <i class="fa-solid fa-chevron-right text-sm"></i>
+            <button onclick="changePage(1)" id="next-btn" class="washi-tape px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-lg text-pink-800 font-bold font-handwriting text-lg sm:text-xl shadow-md hover:bg-pink-100 transition flex items-center space-x-1.5 sm:space-x-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                <span>Next</span>
+                <i class="fa-solid fa-chevron-right text-xs sm:text-sm"></i>
             </button>
         </div>
     </main>
 
     <!-- Footer Credit -->
-    <footer class="mt-4 text-center text-xs text-pink-500 font-sans-custom z-30">
+    <footer class="mt-3 sm:mt-4 text-center text-[11px] sm:text-xs text-pink-500 font-sans-custom z-30">
         Crafted with ❤️ for Special Moments • Digital Scrapbook Limited Edition
     </footer>
 
@@ -500,7 +512,6 @@
             {
                 left: `
                     <div class="h-full flex flex-col justify-between items-center text-center relative p-2">
-                        <!-- Tape Decoration -->
                         <div class="washi-tape w-32 h-7 absolute -top-2 left-1/2 -translate-x-1/2 transform -rotate-3 z-10"></div>
                         
                         <div class="mt-6">
@@ -509,7 +520,6 @@
                             <p class="font-handwriting text-xl text-gray-600 mt-1">Cieeee, yang lagi ulang tahun nihhh</p>
                         </div>
 
-                        <!-- Main Decorative Illustration / Photo using f.jpeg -->
                         <div class="polaroid transform -rotate-2 my-4 max-w-[200px] sm:max-w-[230px]">
                             <img src="f.jpeg" 
                                  alt="Foto Faa" class="w-full h-36 sm:h-44 object-cover rounded shadow-inner"
@@ -523,8 +533,7 @@
                     </div>
                 `,
                 right: `
-                    <div class="h-full flex flex-col justify-between paper-texture p-4 sm:p-6 rounded-r-xl relative">
-                        <!-- Paper Clip SVG -->
+                    <div class="h-full flex flex-col justify-between paper-texture p-4 sm:p-6 rounded-xl sm:rounded-r-xl relative">
                         <div class="absolute -top-3 right-6 z-20">
                             <svg width="28" height="50" viewBox="0 0 30 60" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M10 15V40C10 44.4183 13.5817 48 18 48C22.4183 48 26 44.4183 26 40V12C26 6.47715 21.5228 2 16 2C10.4772 2 6 6.47715 6 12V42" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
@@ -533,7 +542,7 @@
 
                         <div class="washi-tape-yellow w-28 h-6 absolute top-2 left-4 transform rotate-2"></div>
 
-                        <div class="mt-4">
+                        <div class="mt-6 sm:mt-4">
                             <h3 class="font-handwriting text-3xl text-pink-700 font-bold border-b-2 border-pink-200 pb-1">Dearest You,</h3>
                             <p class="font-handwriting text-xl sm:text-2xl text-gray-700 leading-relaxed mt-4">
                                 Terima kasih ya sudah hadir dan membantu diri ini disetiap ada masalah serta lain hal wkwkwk 
@@ -544,10 +553,10 @@
                         </div>
 
                         <div class="flex justify-between items-end mt-4">
-                            <div class="text-2xl space-x-1">🌸 🎀 🧸</div>
+                            <div class="text-xl sm:text-2xl space-x-1">🌸 🎀 🧸</div>
                             <div class="text-right">
                                 <p class="font-handwriting text-lg text-gray-500">Dengan hangat,</p>
-                                <p class="font-title text-2xl text-pink-600 font-bold">Yang Selalu Menyayangimu, your besties</p>
+                                <p class="font-title text-xl sm:text-2xl text-pink-600 font-bold">Yang Selalu Menyayangimu, your besties</p>
                             </div>
                         </div>
                     </div>
@@ -556,7 +565,7 @@
             // SPREAD 2: Photo Memories Gallery
             {
                 left: `
-                    <div class="h-full flex flex-col justify-between grid-paper p-3 rounded-l-xl relative">
+                    <div class="h-full flex flex-col justify-between grid-paper p-3 rounded-xl sm:rounded-l-xl relative">
                         <div class="washi-tape w-32 h-6 absolute -top-1 right-8 transform rotate-3 z-10"></div>
                         
                         <div>
@@ -564,7 +573,6 @@
                             <p class="font-sans-custom text-xs text-gray-500">Kenangan kita bertiga</p>
                         </div>
 
-                        <!-- Polaroid Grid -->
                         <div class="grid grid-cols-2 gap-3 my-auto">
                             <div class="polaroid transform -rotate-6">
                                 <img src="moment.jpeg" class="w-full h-24 sm:h-28 object-cover rounded" onerror="this.src='https://placehold.co/300x200/fbcfe8/be185d?text=Memories';">
@@ -582,7 +590,7 @@
                     </div>
                 `,
                 right: `
-                    <div class="h-full flex flex-col justify-between p-3 rounded-r-xl relative bg-pink-50/50">
+                    <div class="h-full flex flex-col justify-between p-3 rounded-xl sm:rounded-r-xl relative bg-pink-50/50">
                         <div class="washi-tape-yellow w-28 h-6 absolute -top-1 left-6 transform -rotate-2 z-10"></div>
                         
                         <div class="text-right">
@@ -590,7 +598,6 @@
                             <p class="font-sans-custom text-xs text-gray-500">Ulang lagi yuk memorinya</p>
                         </div>
 
-                        <!-- Single Featured Polaroid with bff.jpeg -->
                         <div class="flex flex-col items-center justify-center my-auto">
                             <div class="polaroid transform rotate-2 w-56 sm:w-64 text-center">
                                 <div class="relative group">
@@ -611,7 +618,7 @@
             // SPREAD 3: Interactive Notes & music (Kaset Bruno_Mars.mp3)
             {
                 left: `
-                    <div class="h-full flex flex-col justify-between paper-texture p-4 rounded-l-xl relative">
+                    <div class="h-full flex flex-col justify-between paper-texture p-4 rounded-xl sm:rounded-l-xl relative">
                         <div>
                             <h3 class="font-handwriting text-3xl text-pink-700 font-bold border-b-2 border-pink-200 pb-1">
                                 💌 Secret Notes
@@ -619,7 +626,6 @@
                             <p class="font-sans-custom text-xs text-gray-500 mt-1">Tap kartu untuk membuka pesan rahasia!</p>
                         </div>
 
-                        <!-- Tap to Reveal Cards -->
                         <div class="space-y-3 my-auto">
                             <div class="reveal-card p-3 rounded-xl shadow-sm border border-pink-200 cursor-pointer text-center" onclick="toggleReveal(this)">
                                 <span class="card-hide font-handwriting text-pink-800 font-bold text-lg">❓ Alasan Aku Suka Jadi Teman Kamu #1</span>
@@ -643,7 +649,7 @@
                     </div>
                 `,
                 right: `
-                    <div class="h-full flex flex-col justify-between grid-paper p-4 rounded-r-xl relative">
+                    <div class="h-full flex flex-col justify-between grid-paper p-4 rounded-xl sm:rounded-r-xl relative">
                         <div class="washi-tape w-28 h-6 absolute -top-1 left-8 transform -rotate-3 z-10"></div>
 
                         <div>
@@ -651,7 +657,6 @@
                             <p class="font-sans-custom text-xs text-gray-500">Putar kaset lagunya yuk!</p>
                         </div>
 
-                        <!-- Interactive Music Cassette Box (Tombol Kaset Halaman 3 - Memutar Bruno_Mars.mp3 & Lirik Pop-up) -->
                         <div class="bg-white p-4 rounded-2xl shadow-md border-2 border-pink-200 my-auto text-center relative overflow-hidden">
                             <div class="flex justify-center items-center space-x-4 mb-3">
                                 <div class="w-10 h-10 rounded-full border-4 border-pink-300 flex items-center justify-center animate-spin" id="cassette-wheel-1" style="animation-duration: 4s; animation-play-state: paused;">
@@ -673,7 +678,6 @@
                             </button>
                         </div>
 
-                        <!-- Wish Box -->
                         <div class="bg-pink-100/70 p-3 rounded-xl border border-pink-200">
                             <p class="font-handwriting text-pink-800 text-lg text-center">
                                 "Kenapa lagu ini? kayak judulnya kan count on me, jadi kamu bisa andelin aku kapanpun itu, setidaknya cuman itu yg bisa kulakuin buat balesin kebaikanmu.. lop lop FAAAFAAA" 💖
@@ -685,7 +689,7 @@
             // SPREAD 4: EXIT PAGE (Hujan happy birthday faa 🎈 + Balon Tap 3x Meletus)
             {
                 left: `
-                    <div class="h-full flex flex-col justify-center items-center text-center paper-texture p-6 rounded-l-xl relative overflow-hidden">
+                    <div class="h-full flex flex-col justify-center items-center text-center paper-texture p-6 rounded-xl sm:rounded-l-xl relative overflow-hidden">
                         <div class="washi-tape w-32 h-7 absolute -top-2 left-1/2 -translate-x-1/2 transform rotate-2 z-10"></div>
                         <span class="text-6xl mb-4 animate-bounce">🎉</span>
                         <h3 class="font-title text-4xl sm:text-5xl text-pink-600 font-bold mb-3">Happy Birthday Faa!</h3>
@@ -693,12 +697,12 @@
                             Semoga hari-harimu selalu dipenuhi tawa, kebahagiaan, dan segala hal baik yang kamu impikan.
                         </p>
                         <div class="mt-6 bg-pink-100/80 border border-pink-300 px-5 py-2 rounded-full">
-                            <span class="font-handwriting text-xl text-pink-700 font-bold">Lihat halaman sebelah →</span>
+                            <span class="font-handwriting text-xl text-pink-700 font-bold">Lihat halaman selanjutnya →</span>
                         </div>
                     </div>
                 `,
                 right: `
-                    <div class="h-full flex flex-col justify-between items-center text-center grid-paper p-6 rounded-r-xl relative overflow-hidden">
+                    <div class="h-full flex flex-col justify-between items-center text-center grid-paper p-6 rounded-xl sm:rounded-r-xl relative overflow-hidden">
                         <div class="washi-tape-yellow w-28 h-6 absolute -top-1 right-6 transform -rotate-3 z-10"></div>
                         
                         <div class="mt-2">
@@ -706,7 +710,6 @@
                             <p id="balloon-hint" class="font-sans-custom text-xs text-gray-500 mt-1">Tap balonnya 3 kali untuk kejutan! (0/3)</p>
                         </div>
 
-                        <!-- Interactive Balloon -->
                         <div class="my-auto flex flex-col items-center justify-center relative min-h-[200px]">
                             <div id="balloon-btn" onclick="tapBalloon()" class="balloon-bob cursor-pointer text-[110px] sm:text-[130px] leading-none drop-shadow-lg" style="--b-scale: 1;">
                                 🎈
@@ -731,7 +734,13 @@
             }
         ];
 
-        let currentPageIndex = 0;
+        // Buat daftar halaman flat (1 per slide) khusus untuk tampilan HP
+        const mobilePages = pagesData.flatMap(spread => [spread.left, spread.right]);
+
+        let currentPageIndex = 0; // Index untuk Desktop (0..3)
+        let currentMobileIndex = 0; // Index untuk HP (0..7)
+        let isMobileView = window.innerWidth <= 768;
+
         let isLofiPlaying = false;
         let isCassettePlaying = false;
         let balloonTaps = 0;
@@ -750,12 +759,10 @@
             if (!cassetteAudio.duration) return;
             const currentTime = cassetteAudio.currentTime;
             
-            // Update Progress Bar
             const progressPercent = (currentTime / cassetteAudio.duration) * 100;
             const progressBar = document.getElementById('song-progress');
             if (progressBar) progressBar.style.width = progressPercent + '%';
 
-            // Cari Lirik yang Sesuai dengan Waktu Lagu dari lyrics.js
             let currentLyric = lyricsData[0].text;
             for (let i = 0; i < lyricsData.length; i++) {
                 if (currentTime >= lyricsData[i].time) {
@@ -772,6 +779,23 @@
                     lyricsTextEl.innerText = currentLyric;
                     lyricsTextEl.style.opacity = '1';
                 }, 150);
+            }
+        });
+
+        // Update tampilan otomatis jika ukuran layar berubah (HP <-> Desktop)
+        window.addEventListener('resize', () => {
+            const nowMobile = window.innerWidth <= 768;
+            if (nowMobile !== isMobileView) {
+                isMobileView = nowMobile;
+                if (isMobileView) {
+                    currentMobileIndex = currentPageIndex * 2;
+                } else {
+                    currentPageIndex = Math.floor(currentMobileIndex / 2);
+                }
+                const scrapbookStage = document.getElementById('scrapbook-stage');
+                if (scrapbookStage && !scrapbookStage.classList.contains('hidden')) {
+                    renderPages();
+                }
             }
         });
 
@@ -804,7 +828,7 @@
         }
 
         /* ===================================================
-           4. FLIPBOOK PAGE NAVIGATION LOGIC
+           4. FLIPBOOK PAGE NAVIGATION LOGIC (DESKTOP & HP)
            =================================================== */
         function renderPages() {
             const leftPage = document.getElementById('left-page');
@@ -813,34 +837,75 @@
             const nextBtn = document.getElementById('next-btn');
             const pageIndicator = document.getElementById('page-indicator');
 
-            leftPage.innerHTML = pagesData[currentPageIndex].left;
-            rightPage.innerHTML = pagesData[currentPageIndex].right;
+            if (isMobileView) {
+                // Mode HP: tampilkan 1 halaman penuh (dari 8 halaman total)
+                rightPage.innerHTML = mobilePages[currentMobileIndex];
+                rightPage.scrollTop = 0;
+                pageIndicator.innerText = `Page ${currentMobileIndex + 1} / ${mobilePages.length}`;
+                prevBtn.disabled = currentMobileIndex === 0;
+                nextBtn.disabled = currentMobileIndex === mobilePages.length - 1;
 
-            pageIndicator.innerText = `Page ${currentPageIndex + 1} / ${pagesData.length}`;
-
-            prevBtn.disabled = currentPageIndex === 0;
-            nextBtn.disabled = currentPageIndex === pagesData.length - 1;
-
-            // Cek apakah sedang berada di Halaman 4 (Exit)
-            if (currentPageIndex === 3) {
-                balloonTaps = 0;
-                startBirthdayRain();
+                // Halaman 7 & 8 (index 6 & 7) adalah bagian Exit / Spread 4
+                if (currentMobileIndex >= 6) {
+                    if (currentMobileIndex === 7) balloonTaps = 0;
+                    startBirthdayRain();
+                } else {
+                    stopBirthdayRain();
+                }
             } else {
-                stopBirthdayRain();
+                // Mode Desktop: tampilkan 2 halaman kiri-kanan (4 spread total)
+                leftPage.innerHTML = pagesData[currentPageIndex].left;
+                rightPage.innerHTML = pagesData[currentPageIndex].right;
+                pageIndicator.innerText = `Page ${currentPageIndex + 1} / ${pagesData.length}`;
+                prevBtn.disabled = currentPageIndex === 0;
+                nextBtn.disabled = currentPageIndex === pagesData.length - 1;
+
+                if (currentPageIndex === 3) {
+                    balloonTaps = 0;
+                    startBirthdayRain();
+                } else {
+                    stopBirthdayRain();
+                }
+            }
+
+            // Jaga sinkronisasi ikon kaset jika musik sedang diputar lalu pindah halaman
+            const cassettePlayIcon = document.getElementById('cassette-play-icon');
+            const cassettePlayText = document.getElementById('cassette-play-text');
+            const wheel1 = document.getElementById('cassette-wheel-1');
+            const wheel2 = document.getElementById('cassette-wheel-2');
+            if (isCassettePlaying && cassettePlayIcon) {
+                cassettePlayIcon.className = "fa-solid fa-pause";
+                cassettePlayText.innerText = "Jeda Kaset";
+                wheel1.style.animationPlayState = 'running';
+                wheel2.style.animationPlayState = 'running';
             }
         }
 
         function changePage(direction) {
-            const newIndex = currentPageIndex + direction;
-            if (newIndex >= 0 && newIndex < pagesData.length) {
-                const book = document.querySelector('.book');
-                book.style.transform = direction > 0 ? 'rotateY(-5deg)' : 'rotateY(5deg)';
-                
-                setTimeout(() => {
-                    currentPageIndex = newIndex;
-                    renderPages();
-                    book.style.transform = 'rotateY(0deg)';
-                }, 200);
+            const book = document.querySelector('.book');
+
+            if (isMobileView) {
+                const newIndex = currentMobileIndex + direction;
+                if (newIndex >= 0 && newIndex < mobilePages.length) {
+                    book.style.transform = direction > 0 ? 'translateX(-12px)' : 'translateX(12px)';
+                    setTimeout(() => {
+                        currentMobileIndex = newIndex;
+                        currentPageIndex = Math.floor(currentMobileIndex / 2);
+                        renderPages();
+                        book.style.transform = 'translateX(0)';
+                    }, 150);
+                }
+            } else {
+                const newIndex = currentPageIndex + direction;
+                if (newIndex >= 0 && newIndex < pagesData.length) {
+                    book.style.transform = direction > 0 ? 'rotateY(-5deg)' : 'rotateY(5deg)';
+                    setTimeout(() => {
+                        currentPageIndex = newIndex;
+                        currentMobileIndex = currentPageIndex * 2;
+                        renderPages();
+                        book.style.transform = 'rotateY(0deg)';
+                    }, 200);
+                }
             }
         }
 
@@ -856,7 +921,7 @@
                 const drop = document.createElement('div');
                 drop.className = `rain-text font-handwriting font-bold ${colors[Math.floor(Math.random() * colors.length)]}`;
                 drop.innerText = 'happy birthday faa 🎈';
-                drop.style.left = Math.random() * 92 + 'vw';
+                drop.style.left = Math.random() * 88 + 'vw';
                 drop.style.fontSize = (Math.random() * 14 + 16) + 'px';
                 const rot = (Math.random() * 24 - 12) + 'deg';
                 drop.style.setProperty('--rot', rot);
@@ -867,11 +932,9 @@
                 setTimeout(() => drop.remove(), duration * 1000);
             };
 
-            // Langsung jatuhkan banyak sekaligus di awal
             for (let i = 0; i < 18; i++) {
                 setTimeout(spawnDrop, i * 90);
             }
-            // Terus lanjutkan hujan teks selama di halaman 4
             rainInterval = setInterval(spawnDrop, 180);
         }
 
@@ -930,8 +993,6 @@
         /* ===================================================
            6. AUDIO CONTROLS & LYRICS POPUP LOGIC
            =================================================== */
-        
-        // Tombol Lo-Fi di Header Atas (Memutar Happy Birthday (lofi).mp3)
         function toggleLofiAudio() {
             const musicIcon = document.getElementById('music-icon');
             const musicText = document.getElementById('music-text');
@@ -939,7 +1000,7 @@
             if (isLofiPlaying) {
                 lofiAudio.pause();
                 isLofiPlaying = false;
-                musicIcon.className = "fa-solid fa-music mr-1.5 text-pink-500";
+                musicIcon.className = "fa-solid fa-music mr-1 sm:mr-1.5 text-pink-500";
                 musicText.innerText = "Play Lo-Fi";
             } else {
                 if (isCassettePlaying) {
@@ -947,7 +1008,7 @@
                 }
                 lofiAudio.play().then(() => {
                     isLofiPlaying = true;
-                    musicIcon.className = "fa-solid fa-pause mr-1.5 text-pink-500";
+                    musicIcon.className = "fa-solid fa-pause mr-1 sm:mr-1.5 text-pink-500";
                     musicText.innerText = "Pause Lo-Fi";
                 }).catch(e => {
                     alert("Gagal memutar musik Lo-Fi. Pastikan file 'Happy Birthday (lofi).mp3' ada di folder yang sama!");
@@ -955,7 +1016,6 @@
             }
         }
 
-        // Tombol Kaset di Halaman 3 (Memutar Bruno_Mars.mp3 + Memunculkan Pop-up Lirik)
         function toggleCassetteAudio() {
             const cassettePlayIcon = document.getElementById('cassette-play-icon');
             const cassettePlayText = document.getElementById('cassette-play-text');
